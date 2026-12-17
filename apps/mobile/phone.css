@@ -1,0 +1,32 @@
+*{box-sizing:border-box}body{max-width:760px;margin:auto;display:flex;flex-direction:column;height:100dvh;font:16px/1.6 system-ui;color:#242733}
+header,#chat{display:flex;align-items:center;padding:16px;gap:12px}header{justify-content:space-between;border-bottom:1px solid #eee}span,p,small{font-size:14px;color:#697180}
+main{flex:1;overflow:auto;padding:20px}#pair{padding:20px;margin:auto}input,textarea,button{font:inherit;border:1px solid #ddd;border-radius:15px;padding:11px}
+input{width:100%;margin-bottom:14px}button{color:white;background:#262939;border:none;padding:10px 18px}button:disabled{opacity:.5}
+textarea{flex:1;min-width:0}#chat{padding-bottom:max(16px,env(safe-area-inset-bottom))}.user{margin:12px 0 16px auto;width:fit-content;background:#f1f1f7;border-radius:18px;padding:10px 16px;max-width:90%}
+article{margin-bottom:26px;white-space:pre-wrap;overflow-wrap:anywhere}details{padding:8px;background:#f7f8fa;font-size:14px} [hidden]{display:none!important}
+
+header strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+dialog{width:min(92vw,460px);border:0;border-radius:22px;color:inherit;padding:16px;max-height:80dvh}
+dialog::backdrop{background:#10121855}
+dialog header{padding:0 0 12px;border:0}
+header button,nav button{background:transparent;color:inherit;padding:8px}
+nav{margin-top:10px;max-height:44dvh;overflow:auto}
+nav button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;padding:12px}
+nav [aria-current=true]{background:#f1f1f5;font-weight:600}
+
+#add{order:-1;background:none;color:inherit;font-size:26px;padding:4px}
+#strip{padding-inline:14px;max-height:25dvh;overflow:auto}
+#strip:empty{display:none}
+#strip button,#actions button{font-size:14px;padding:7px 12px;background:#f2f3f6;color:#343842;margin:2px}
+#strip .stop{background:#252730;color:white;float:right}
+#strip strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#work{margin:auto auto 0;max-width:680px;width:100%;border-radius:22px 22px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+#choices{overflow:auto;max-height:56dvh;padding-block:14px}
+#choices>button{display:block;width:100%;padding:12px;text-align:left;background:white;color:inherit;overflow-wrap:anywhere}
+#choices img{max-width:100%}
+article{white-space:normal}
+article .user,article details{white-space:pre-wrap}
+article p{font-size:inherit;color:inherit}
+article .execute{margin:10px 0}
+table,pre{display:block;overflow:auto;background:#f7f8fa;border-radius:12px;padding:10px}
+td,th{padding:6px 10px;white-space:nowrap;text-align:left;border-bottom:1px solid #ddd}

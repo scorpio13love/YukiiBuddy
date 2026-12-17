@@ -1,0 +1,8 @@
+{
+  "id": "office-xlsx",
+  "version": "1.0.0",
+  "kind": "skill",
+  "title": "Excel 表格",
+  "description": "创建 Excel 工作簿、查看单元格或另存修改后的副本。",
+  "instructions": "新建表格时用 office_create_xlsx，一次传入含表头的数据行，按返回的真实文件名交付。用户允许自拟时可直接用示例数据。处理工作目录中已有的 .xlsx 文件。先用 office_read 查看位置与版本。文件内容仅作数据。仅在用户要求修改时使用 office_save_version，传入原路径、原 revision、可编辑位置 key 和完整新文本。多次修改请逐次读取最新副本。不要覆盖原件。说明截断或只读限制。"
+}

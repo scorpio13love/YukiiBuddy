@@ -1,0 +1,205 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		B00000000000000000000005 = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C00000000000000000000005 = { isa = PBXBuildFile; fileRef = B00000000000000000000005; };
+		B00000000000000000000004 = { isa = PBXFileReference; lastKnownFileType = "image.png"; path = "../web/brand.png"; sourceTree = "<group>"; };
+		C00000000000000000000004 = { isa = PBXBuildFile; fileRef = B00000000000000000000004; };
+		B00000000000000000000003 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.swift"; path = "App/Composer.swift"; sourceTree = "<group>"; };
+		C00000000000000000000003 = { isa = PBXBuildFile; fileRef = B00000000000000000000003; };
+		B00000000000000000000002 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.swift"; path = "App/Conversation.swift"; sourceTree = "<group>"; };
+		C00000000000000000000002 = { isa = PBXBuildFile; fileRef = B00000000000000000000002; };
+		B00000000000000000000001 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.swift"; path = "App/DocumentView.swift"; sourceTree = "<group>"; };
+		C00000000000000000000001 = { isa = PBXBuildFile; fileRef = B00000000000000000000001; };
+		A00000000000000000000014 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "App/Scanner.swift";
+			sourceTree = "<group>";
+		};
+		A00000000000000000000015 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "App/Session.swift";
+			sourceTree = "<group>";
+		};
+		A00000000000000000000016 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "App/Yukiibuddy.swift";
+			sourceTree = "<group>";
+		};
+		A00000000000000000000017 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Core/Client.swift";
+			sourceTree = "<group>";
+		};
+		A00000000000000000000018 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Core/Timeline.swift";
+			sourceTree = "<group>";
+		};
+		A0000000000000000000001E = {
+			isa = PBXBuildFile;
+			fileRef = A00000000000000000000014;
+		};
+		A0000000000000000000001F = {
+			isa = PBXBuildFile;
+			fileRef = A00000000000000000000015;
+		};
+		A00000000000000000000020 = {
+			isa = PBXBuildFile;
+			fileRef = A00000000000000000000016;
+		};
+		A00000000000000000000021 = {
+			isa = PBXBuildFile;
+			fileRef = A00000000000000000000017;
+		};
+		A00000000000000000000022 = {
+			isa = PBXBuildFile;
+			fileRef = A00000000000000000000018;
+		};
+		A00000000000000000000004 = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.application";
+			path = "YukiiBuddy.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+			includeInIndex = 0;
+		};
+		A00000000000000000000005 = {
+			isa = PBXGroup;
+			children = (A00000000000000000000004, );
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000006 = {
+			isa = PBXGroup;
+			children = (A00000000000000000000014, B00000000000000000000005, B00000000000000000000004, B00000000000000000000003, B00000000000000000000002, B00000000000000000000001, A00000000000000000000015, A00000000000000000000016, A00000000000000000000017, A00000000000000000000018, A00000000000000000000005, );
+			sourceTree = "<group>";
+		};
+		A00000000000000000000007 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (A0000000000000000000001E, C00000000000000000000003, C00000000000000000000002, C00000000000000000000001, A0000000000000000000001F, A00000000000000000000020, A00000000000000000000021, A00000000000000000000022, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000008 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000009 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (C00000000000000000000004, C00000000000000000000005, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A0000000000000000000000A = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				SWIFT_VERSION = "5.0";
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+		};
+		A0000000000000000000000C = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				PRODUCT_NAME = YukiiBuddy;
+				PRODUCT_BUNDLE_IDENTIFIER = "local.yukiibuddy.mobile";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = "$(YUKII_PUSH_ENTITLEMENTS)";
+				YUKII_APNS_ENTITLEMENT = development;
+				CURRENT_PROJECT_VERSION = 2;
+				MARKETING_VERSION = "0.1.0";
+				TARGETED_DEVICE_FAMILY = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = YukiiBuddy;
+				INFOPLIST_KEY_NSCameraUsageDescription = "扫描自己电脑上的一次性配对二维码";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "连接同一局域网内的电脑并同步对话";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+			};
+		};
+		A0000000000000000000000B = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				SWIFT_VERSION = "5.0";
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+		};
+		A0000000000000000000000D = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				PRODUCT_NAME = YukiiBuddy;
+				PRODUCT_BUNDLE_IDENTIFIER = "local.yukiibuddy.mobile";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = "$(YUKII_PUSH_ENTITLEMENTS)";
+				YUKII_APNS_ENTITLEMENT = production;
+				CURRENT_PROJECT_VERSION = 2;
+				MARKETING_VERSION = "0.1.0";
+				TARGETED_DEVICE_FAMILY = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = YukiiBuddy;
+				INFOPLIST_KEY_NSCameraUsageDescription = "扫描自己电脑上的一次性配对二维码";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "连接同一局域网内的电脑并同步对话";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+			};
+		};
+		A0000000000000000000000E = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A0000000000000000000000A, A0000000000000000000000B, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A0000000000000000000000F = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A0000000000000000000000C, A0000000000000000000000D, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000002 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0000000000000000000000F;
+			buildPhases = (A00000000000000000000007, A00000000000000000000008, A00000000000000000000009, );
+			buildRules = ();
+			dependencies = ();
+			name = Yukiibuddy;
+			productName = YukiiBuddy;
+			productReference = A00000000000000000000004;
+			productType = "com.apple.product-type.application";
+		};
+		A00000000000000000000001 = {
+			isa = PBXProject;
+			buildConfigurationList = A0000000000000000000000E;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			knownRegions = ("zh-Hans", Base, );
+			mainGroup = A00000000000000000000006;
+			productRefGroup = A00000000000000000000005;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A00000000000000000000002, );
+		};
+	};
+	rootObject = A00000000000000000000001;
+}

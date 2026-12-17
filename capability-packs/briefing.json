@@ -1,0 +1,14 @@
+{
+  "id": "briefing",
+  "version": "1.0.0",
+  "kind": "bundle",
+  "title": "简报技能包",
+  "instructions": "For briefing or summary requests, separate confirmed facts, open questions, and suggested next actions. Keep brief replies brief. Do not invent missing details.",
+  "dependencies": [
+    {
+      "id": "knowledge",
+      "version": "1.0.0"
+    }
+  ],
+  "description": "整理事实、待确认问题和下一步建议，生成简洁的工作简报。"
+}

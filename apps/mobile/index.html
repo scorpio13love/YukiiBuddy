@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YukiiBuddy · 连接电脑</title><link rel="stylesheet" href="./phone.css"></head>
+<body><header><button id="browse" hidden aria-label="对话列表">对话</button><strong>YukiiBuddy</strong><span id="status">正在连接…</span></header>
+<form id="pair" hidden><h2>连接你的电脑</h2><p>请输入可信服务器的 Gateway Token 或一次性配对码。</p>
+<input name="name" maxlength="40" placeholder="设备名称" value="我的手机" required>
+<input type="password" name="code" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Gateway Token 或配对码" required>
+<button>连接</button></form>
+<dialog><header><strong>已共享的对话</strong><button id="close">完成</button></header>
+<input id="search" type="search" placeholder="搜索标题和聊天内容" maxlength="128" aria-label="搜索对话">
+<button id="create" hidden>新建对话</button><nav></nav><p role="status"></p></dialog>
+<main hidden></main>
+<section id="strip"></section>
+<dialog id="work"><header><strong>工作台</strong><button id="done">完成</button></header>
+<div id="actions"></div><div id="choices"></div></dialog>
+<form id="chat" hidden><textarea name="text" rows="2" maxlength="4096" placeholder="发消息给电脑上的助手…" required></textarea><button>发送</button><button type="button" id="add" aria-label="工作台">＋</button></form>
+<script src="./markdown.js"></script><script type="module" src="./phone.js"></script></body></html>

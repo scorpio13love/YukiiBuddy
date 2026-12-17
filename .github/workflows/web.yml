@@ -1,0 +1,54 @@
+name: Web
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm verify:contract
+      - run: python3 -m pip install playwright pillow tokenizers==0.22.2 -r requirements-documents.txt
+      - run: YUKII_TEST_OFFICE=1 node --test tests/office.test.ts
+      - run: pnpm setup:tokenizer
+      - run: YUKII_TEST_TOKENIZER=1 node --test tests/tokenizer.test.ts tests/request-budget.test.ts
+      - run: YUKII_TEST_OFFICE=1 pnpm verify:web
+      - run: pnpm verify:catalog
+  linux-shell:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update && sudo apt-get install -y bubblewrap curl
+      - run: YUKII_TEST_LINUX=1 node --test --test-name-pattern='Linux isolates|Bash sandbox|Bash exit' tests/linux-sandbox.test.ts tests/durable-runtime.test.ts tests/builtin-tools.test.ts
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: pnpm install --frozen-lockfile
+      - run: sh apps/android/tests/check.sh
+      - run: sh apps/android/build.sh

@@ -1,0 +1,46 @@
+import { reportJSON } from './private-report.ts';
+import {mcpFixture} from '../tests/fixtures/mcp-server.ts';
+import {createHostServer} from '../apps/api/src/server.ts';
+import {Store} from '../packages/host/src/store.ts';
+import {readSessionEvents,createSessionProjection,applySessionEvent} from '../packages/client/src/session-stream.ts';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {randomBytes,randomUUID} from 'node:crypto';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import assert from 'node:assert/strict';
+const peer=await mcpFixture(),dir=resolve('.local/approval-resume-live-'+Date.now());mkdirSync(dir,{recursive:true});
+const configPath=join(dir,'connectors.json'),db=join(dir,'host.sqlite'),token=randomBytes(32).toString('hex');
+writeFileSync(configPath,JSON.stringify([{id:'synthetic-office',title:'合成办公资料测试',description:'仅返回虚构验证编号',url:peer.url}]));
+const host=createHostServer(db,token,{mcpConfig:configPath}),store=new Store(db),abort=new AbortController();let worker;
+const timer=setTimeout(()=>abort.abort(),180000);const report:any[]=[];
+try{
+ host.listen(0,'127.0.0.1');await once(host,'listening');const base=`http://127.0.0.1:${(host.address() as any).port}`;
+ const api=async(p,method='GET',body?)=>{const r=await fetch(base+p,{method,headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:body?JSON.stringify(body):undefined,signal:abort.signal});assert.ok(r.ok);return r.json();};
+ const {sessionId}=await api('/sessions','POST',{});await api(`/sessions/${sessionId}/config`,'PUT',{packages:[]});
+ await api(`/sessions/${sessionId}/connectors`,'PUT',{id:'synthetic-office',enabled:true,expectedRevision:0});
+ worker=spawn(process.execPath,['apps/agent-runtime/src/deepseek-main.ts'],{env:{...process.env,YUKII_DB:db,YUKII_MCP_CONFIG:configPath},stdio:'ignore'});
+ const wait=async(fn)=>{while(!fn()){abort.signal.throwIfAborted();await new Promise(r=>setTimeout(r,50));}};
+ const {runId}=await api(`/sessions/${sessionId}/turns`,'POST',{commandId:randomUUID(),text:'请实际调用 office_lookup，query=report，告诉我返回的验证编号。只调用一次。'});
+ await wait(()=>store.status(runId)==='waiting_approval');
+ const checkpoint=store.checkpoint(runId);assert.ok(checkpoint);
+ const {runId:later}=await api(`/sessions/${sessionId}/turns`,'POST',{commandId:randomUUID(),text:'只回复后续消息已收到。'});
+ const {sessionId:other}=await api('/sessions','POST',{});await api(`/sessions/${other}/config`,'PUT',{packages:[]});
+ const {runId:independent}=await api(`/sessions/${other}/turns`,'POST',{commandId:randomUUID(),text:'直接回复 INDEPENDENT_OK，不使用工具。'});
+ await wait(()=>['completed','failed'].includes(store.status(independent)));
+ assert.equal(store.status(independent),'completed');assert.equal(store.status(runId),'waiting_approval');assert.equal(store.status(later),'queued');assert.equal(peer.calls.length,0);
+ const exit=once(worker,'exit');worker.kill('SIGTERM');await exit;worker=undefined;
+ assert.equal(store.status(runId),'waiting_approval');
+ await api(`/sessions/${sessionId}/approvals/${checkpoint.turn.approvalId}`,'POST',{decision:'approved'});
+ worker=spawn(process.execPath,['apps/agent-runtime/src/deepseek-main.ts'],{env:{...process.env,YUKII_DB:db,YUKII_MCP_CONFIG:configPath},stdio:'ignore'});
+ const collect=async(sid,id)=>{const response=await fetch(base+`/sessions/${sid}/events`,{headers:{authorization:'Bearer '+token},signal:abort.signal});const events=[];
+  for await(const e of readSessionEvents(response.body)){if(e.event.runId!==id)continue;events.push(e.event);if(e.event.payload.type==='run.status'&&['completed','failed'].includes(e.event.payload.status))return events;}throw Error('STREAM_ENDED');};
+ const [a,b]=await Promise.all([collect(sessionId,runId),collect(sessionId,runId)]);assert.deepEqual(a,b);assert.equal(store.status(runId),'completed');
+ const payloads=a.map(e=>e.payload);assert.equal(payloads.filter(p=>p.type==='tool.approval.requested').length,1);assert.equal(payloads.filter(p=>p.type==='turn/start').length,1);
+ assert.ok(payloads.some(p=>p.type==='tool.result'&&p.result.includes('MCP_OFFICE_8246')));
+ await wait(()=>['completed','failed'].includes(store.status(later)));assert.equal(store.status(later),'completed');
+ for(const [sid,id] of [[sessionId,runId],[sessionId,later],[other,independent]]){const events=await collect(sid,id);report.push({runId:id,tokens:events.map(e=>e.payload).filter(p=>p.type==='model.usage').reduce((n,p)=>n+p.totalTokens,0)});}
+ report.push({dualSSE:true,restartResumed:true,otherSessionCompletedWhileWaiting:true,sameSessionSerialized:true,tokens:0});
+ assert.equal(peer.calls.length,1);const result={passed:true,reports:report,totalTokens:report.reduce((n,r)=>n+r.tokens,0),externalCalls:peer.calls.length};
+ writeFileSync(join(dir,'result.json'),reportJSON(result),{mode:0o600});console.log(reportJSON(result));
+}finally{clearTimeout(timer);abort.abort();if(worker){worker.kill('SIGTERM');await once(worker,'exit');}host.closeAllConnections();await new Promise<void>(r=>host.close(()=>r()));store.close();await peer.close();}

@@ -1,0 +1,16 @@
+export const iconPaths: Record<string, string> = {
+  goal: 'M12 2v4m0 12v4M2 12h4m12 0h4M19 12a7 7 0 1 1-14 0 7 7 0 0 1 14 0',
+  materials: 'M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6',
+  skills: 'm12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5',
+  plugins: 'M8 3v4m8-4v4M6 7h12v3a6 6 0 0 1-6 6v5m-4-5h8',
+  history: 'M3 12a9 9 0 1 0 3-6L3 9M3 3v6h6m3-2v5l4 2',
+  files: 'M3 6h7l2 2h9v12H3z',
+  screen: 'M3 4h18v13H3zM8 21h8M12 17v4',
+  modes: 'M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2',
+  device: 'M5 4h14v12H5zM2 20h20',
+  artifacts: 'M3 5h18v14H3zM3 14l5-5 5 5 3-3 5 5',
+  chevron: 'm9 6 6 6-6 6',
+  close: 'm6 6 12 12M18 6 6 18',
+  search: 'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14m5 12 6 6',
+  back: 'm14 6-6 6 6 6',
+};

@@ -1,0 +1,18 @@
+# Optional authenticated HTTPS listener. The desktop Web port stays on loopback.
+services:
+  gateway:
+    ports:
+      - "${MOBILE_BIND:-127.0.0.1}:${MOBILE_PORT:-4342}:${MOBILE_PORT:-4342}"
+    environment:
+      YUKII_GATEWAY_TOKEN_SHA256: "${YUKII_GATEWAY_TOKEN_SHA256:-}"
+      YUKII_MOBILE_LISTEN_PORT: "${MOBILE_PORT:-4342}"
+      YUKII_MOBILE_ORIGIN: "${MOBILE_PUBLIC_ORIGIN:-https://${MOBILE_HOST:?Set MOBILE_HOST}:${MOBILE_PORT:-4342}}"
+      YUKII_MOBILE_BIND: 0.0.0.0
+      YUKII_MOBILE_CERT: /run/secrets/mobile_cert
+      YUKII_MOBILE_KEY: /run/secrets/mobile_key
+    secrets: [mobile_cert, mobile_key]
+secrets:
+  mobile_cert:
+    file: ${MOBILE_CERT:?Set MOBILE_CERT}
+  mobile_key:
+    file: ${MOBILE_KEY:?Set MOBILE_KEY}

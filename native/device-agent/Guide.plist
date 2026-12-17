@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.yukiibuddy.guide</string>
+<key>CFBundleName</key><string>YukiiBuddy</string>
+<key>NSMicrophoneUsageDescription</key><string>听写电脑操作指令，音频只在本机处理。</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>将语音实时转成可编辑的指令草稿。</string>
+</dict></plist>

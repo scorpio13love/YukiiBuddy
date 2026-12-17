@@ -1,0 +1,14 @@
+{
+  "id": "office-workbench",
+  "version": "1.0.0",
+  "kind": "workbench",
+  "title": "通用办公工作台",
+  "instructions": "Respond naturally in the user's language. Focus on the requested outcome; do not invent business approval or acceptance workflows.",
+  "dependencies": [
+    {
+      "id": "knowledge",
+      "version": "1.0.0"
+    }
+  ],
+  "description": "直接讨论和处理日常办公请求，按需使用资料检索。"
+}

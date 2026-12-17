@@ -1,0 +1,46 @@
+{
+  "name": "yukiibuddy",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.23.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "gateway": "node --env-file-if-exists=.env apps/gateway/main.ts",
+    "skill:import": "node scripts/import-skill.ts",
+    "verify:skill-directory": "node --env-file=.env scripts/verify-reading.ts --skill",
+    "verify:office-create": "node --env-file=.env scripts/verify-reading.ts --create",
+    "setup:office": "node scripts/setup-office.ts",
+    "test": "node --test tests/*.test.ts",
+    "setup:tokenizer": "node scripts/setup-tokenizer.mjs",
+    "check": "node scripts/check-workspace.mjs && pnpm --filter @yukiibuddy/web check",
+    "host": "node apps/api/src/main.ts",
+    "runtime": "node apps/agent-runtime/src/main.ts",
+    "runtime:deepseek": "node --env-file=.env apps/agent-runtime/src/deepseek-main.ts",
+    "design": "node apps/web/server.mjs",
+    "lan": "node scripts/lan.ts",
+    "start": "node --env-file=.env scripts/start-local.ts",
+    "verify:contract": "node packages/contracts/src/replay.ts | swift run --package-path apps/ios BuddyTests --contract",
+    "verify:catalog": "node scripts/verify-catalog.ts",
+    "verify:history": "node scripts/verify-history.ts",
+    "verify:web": "node scripts/verify-web.ts",
+    "bench:office": "node --env-file=.env scripts/benchmark-office.ts",
+    "verify:live": "node --env-file=.env scripts/verify-conversation.ts",
+    "catalog": "node --env-file=.env apps/catalog-service/src/main.ts",
+    "catalog:admin": "node --env-file=.env scripts/catalog-admin.ts",
+    "catalog:console": "node --env-file-if-exists=.env scripts/catalog-console.ts",
+    "verify:references": "node --env-file=.env scripts/verify-message-reference.ts",
+    "desktop": "cargo build --manifest-path native/device-agent/Cargo.toml --release --locked && node scripts/build-observer.mjs && BUDDY_NODE=\"$(command -v node)\" pnpm --filter @yukiibuddy/desktop exec electron .",
+    "desktop:build": "node apps/desktop/build.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ajv": "^8.20.0",
+    "markdown-it": "^15.0.3",
+    "ws": "^8.23.2",
+    "yaml": "^2.9.1",
+    "qrcode": "^1.5.4"
+  }
+}

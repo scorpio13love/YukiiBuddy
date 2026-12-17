@@ -1,0 +1,6 @@
+lxml==6.1.1
+pypdf==6.14.2
+openpyxl==3.1.5
+python-pptx==1.0.2
+pypdfium2==5.10.1
+Pillow==12.2.0

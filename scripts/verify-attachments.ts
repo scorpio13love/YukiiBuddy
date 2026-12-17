@@ -1,0 +1,17 @@
+import { reportJSON } from './private-report.ts';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {prepareAttachments} from '../packages/context/src/attachments.ts';
+import {assembleUserPrompt} from '../packages/context/src/user-prompt.ts';
+import {runTurn} from '../packages/harness/src/index.ts';
+import {streamCompletion} from '../packages/models/src/deepseek.ts';
+const body='Synthetic office reference.\n'+'Ordinary background notes.\n'.repeat(250)+'\nDelivery code: OFFICE_LAZY_83\n';
+const attachments=prepareAttachments([{source:'Synthetic delivery brief',kind:'document',body}]);
+const events:any[]=[];const config={apiKey:process.env.DEEPSEEK_API_KEY??'',baseUrl:process.env.DEEPSEEK_BASE_URL??'https://api.deepseek.com',model:process.env.DEEPSEEK_MODEL??'deepseek-flash'};
+const input=assembleUserPrompt('Find the Delivery code in the attached original. Use attachment_search then attachment_read to verify it. Reply with the exact code and source. Do not guess from the preview.',[],attachments.references);
+const transcript=await runTurn({input,context:[],tools:attachments.tools,maxSteps:8,signal:AbortSignal.timeout(120000),emit:p=>events.push(p),model:(messages,tools,emit,id,signal)=>streamCompletion({...config,signal},messages,tools,emit,id)});
+const answer=transcript.filter(m=>m.role==='assistant').map(m=>m.content??'').join('');
+assert.ok(answer.includes('OFFICE_LAZY_83'));for(const name of ['attachment_read','attachment_search'])assert.ok(events.some(e=>e.type==='tool.result'&&e.name===name&&!e.isError));
+assert.ok(events.some(e=>e.type==='message.delta'));assert.ok(!input.includes('OFFICE_LAZY_83'));
+const result={passed:true,inputChars:input.length,originalChars:body.length,tokens:events.filter(e=>e.type==='model.usage').reduce((n,e)=>n+e.totalTokens,0),tools:events.filter(e=>e.type==='tool.start').map(e=>e.name)};
+mkdirSync('.local',{recursive:true});writeFileSync('.local/attachments-live.json',reportJSON(result),{mode:0o600});console.log(reportJSON(result));

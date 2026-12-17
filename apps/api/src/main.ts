@@ -1,0 +1,11 @@
+import { ensureLocalDirectory } from '../../../packages/host/src/private-directory.ts';
+import '../../../packages/host/src/private-logs.cjs';
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { createHostServer } from './server.ts';
+const path=process.env.YUKII_DB??'.local/host.sqlite';
+if (!process.env.YUKII_DB) ensureLocalDirectory();
+mkdirSync(dirname(path),{recursive:true});
+const server=createHostServer(path,process.env.YUKII_HOST_TOKEN??'',{catalog:process.env.YUKII_CATALOG_URL?{url:process.env.YUKII_CATALOG_URL,token:process.env.YUKII_CATALOG_TOKEN??''}:undefined});
+server.listen(Number(process.env.PORT??4330),'127.0.0.1',()=>console.log('Local Host API listening on loopback'));
+for(const signal of ['SIGINT','SIGTERM']) process.on(signal,()=>{server.closeAllConnections();server.close();});

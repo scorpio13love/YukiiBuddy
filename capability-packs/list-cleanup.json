@@ -1,0 +1,27 @@
+{
+  "id": "list-cleanup",
+  "version": "1.0.0",
+  "kind": "plugin",
+  "title": "清单去重",
+  "description": "按原顺序去除重复行和空白行，统计重复数量。",
+  "instructions": "请调用清单去重工具。将用户的清单逐行原样传入，保留重复项，不传任务描述。根据工具返回的 lines 和 duplicates 回答。",
+  "script": {
+    "description": "清单去重。input 是换行分隔的原始清单，保留重复项。返回去重清单和重复行数。",
+    "source": "function run(input){const rows=input.split(/\\r?\\n/).map(s=>s.trim()).filter(Boolean);const lines=[...new Set(rows)];return {lines,duplicates:rows.length-lines.length};}"
+  },
+  "extensions": {
+    "commands": [
+      {
+        "name": "dedupe",
+        "title": "清单去重",
+        "prompt": "请按行去重并统计重复数量，保留原顺序。清单如下：\n"
+      }
+    ],
+    "panel": "快速整理清单",
+    "context": "去重规则：忽略空行，区分大小写，去除行首尾空白后比较。",
+    "block": {
+      "title": "去重后的清单",
+      "field": "lines"
+    }
+  }
+}

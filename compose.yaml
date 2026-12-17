@@ -1,0 +1,25 @@
+services:
+  gateway:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEB_PORT:-4341}:${WEB_PORT:-4341}"
+    environment:
+      WEB_PORT: ${WEB_PORT:-4341}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+    volumes:
+      - workspace:/app/.local
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.WEB_PORT+'/api/sessions').then(r=>process.exit(r.ok?0:1))"]
+      interval: 15s
+      start_period: 15s
+      start_interval: 2s
+      timeout: 5s
+volumes:
+  workspace:

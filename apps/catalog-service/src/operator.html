@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>YukiiBuddy · 发布管理</title>
+  <style>
+    body {
+      font: 14px/1.6 system-ui;
+      color: #222;
+      max-width: 800px;
+      margin: 48px auto;
+      padding: 0 20px;
+    }
+    h1 {
+      font-size: 24px;
+    }
+    h2 {
+      font-size: 18px;
+      margin-top: 32px;
+    }
+    form,
+    article {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #eee;
+      padding: 16px 0;
+    }
+    input,
+    button {
+      font: inherit;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      background: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #eee;
+    }
+    form button {
+      background: #242424;
+      color: white;
+    }
+    form button:hover {
+      background: #444;
+    }
+    label {
+      display: grid;
+      gap: 6px;
+      flex: 1;
+      min-width: 180px;
+    }
+    strong {
+      flex: 1;
+      min-width: 150px;
+      overflow-wrap: anywhere;
+    }
+    small {
+      color: #666;
+    }
+    output {
+      display: block;
+      margin: 16px 0;
+      color: #594e88;
+    }
+  </style>
+  <h1>YukiiBuddy · 发布管理</h1>
+  <form id="auth">
+    <input
+      type="password"
+      required
+      placeholder="本机管理凭据"
+      autocomplete="off"
+      aria-label="管理凭据"
+    /><button>加载目录</button>
+  </form>
+  <output role="status"></output>
+  <main hidden>
+    <h2>发布新版本</h2>
+    <small>已发布的内容不可覆盖。请检查能力清单和展示资料，更新时使用新版本号。</small>
+    <form id="upload">
+      <label>能力清单<input type="file" required accept=".json" /></label
+      ><label>展示资料<input type="file" required accept=".json" /></label><button>发布</button>
+    </form>
+    <h2>在架版本</h2>
+    <small>推荐语会应用到该能力的所有版本，清空并保存可取消推荐。</small>
+    <section></section>
+  </main>
+  <script src="/operator.js"></script>
+</html>
